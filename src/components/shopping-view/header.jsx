@@ -47,7 +47,8 @@ import { fetchCartItems, clearGuestCart } from "@/store/shop/cart-slice";
 import { CART_UPDATED_EVENT } from "@/lib/post-auth-cart";
 import { fetchCategories } from "@/store/common-slice";
 import { Label } from "../ui/label";
-import api from "@/api/axios"; 
+import api from "@/api/axios";
+import SantaNavbarRunner from "./SantaNavbarRunner";
 
 const ACCENT = "#08665F";
 const YELLOW = "#FFD166";
@@ -779,6 +780,7 @@ function ShoppingHeader() {
   const [topBarItems, setTopBarItems] = useState([]);
   const intervalRef = useRef(null);
   const timeoutRef = useRef(null);
+  const headerInnerRef = useRef(null);
 
   const [frontUrl, setFrontUrl] = useState(null);
   const [backUrl, setBackUrl] = useState(null);
@@ -971,9 +973,10 @@ function ShoppingHeader() {
           height: 80,
         }}
       >
-        <div className="relative h-20 flex items-center px-4 md:px-6 shadow-sm">
+        <div ref={headerInnerRef} className="relative h-20 flex items-center px-4 md:px-6 shadow-sm">
+          <SantaNavbarRunner containerRef={headerInnerRef} />
          
-          <div className="flex items-center gap-2 flex-1 min-w-0">
+          <div className="relative z-10 flex items-center gap-2 flex-1 min-w-0">
             <div className="lg:hidden">
               <MobileMenu navigateTo={navigateTo} />
             </div>
@@ -984,7 +987,7 @@ function ShoppingHeader() {
           </div>
 
     
-          <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center pointer-events-auto" style={{ maxWidth: 280 }}>
+          <div className="absolute left-1/2 z-20 transform -translate-x-1/2 flex items-center justify-center pointer-events-auto" style={{ maxWidth: 280 }}>
             <div className="relative flex items-center justify-center" style={{ width: 260, height: 80 }}>
               <Link
                 to={ROUTES.home}
@@ -1015,7 +1018,7 @@ function ShoppingHeader() {
           </div>
 
         
-          <div className="flex items-center justify-end gap-4 flex-1 min-w-0 ml-auto">
+          <div className="relative z-10 flex items-center justify-end gap-4 flex-1 min-w-0 ml-auto">
             <div className="hidden md:flex items-center gap-4 mr-4">
               <button onClick={() => { navigateTo(ROUTES.about); }} className="text-sm font-medium" style={{ color: ACCENT }}>
                 About

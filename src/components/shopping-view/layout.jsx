@@ -1,5 +1,7 @@
 import { Outlet } from "react-router-dom";
 import ShoppingHeader from "./header";
+import ChristmasSnow from "./home/ChristmasSnow";
+import SantaPeekWave from "./home/SantaPeekWave";
 
 import Footer from "../common/Footer";
 
@@ -15,6 +17,9 @@ function ShoppingLayout() {
       </main>
 
       <Footer />
+
+      <ChristmasSnow />
+      <SantaPeekWave />
     </div>
   );
 }
